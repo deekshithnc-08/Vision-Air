@@ -35,7 +35,7 @@ if (!reducedMotion.matches) {
 
 const assembly = document.querySelector('[data-assembly]');
 if (assembly) {
-  const stages = [["Plan", "Define the lab layout and equipment needs."], ["Design", "Develop drawings around the workspace and utilities."], ["Prepare materials", "Select and prepare the sheet metal for fabrication."], ["Precision cutting", "Cut panels and openings to the design dimensions."], ["Precision bending", "Form edges and flanges for the enclosure."], ["Assemble", "Fit the panels, worktop and sash together."], ["Inspect", "Check dimensions, fit and finish."], ["Install", "Position the hood and connect the site services."], ["See it made", "Watch an illustrative cutting, bending and assembly sequence."]];
+  const stages = [["Manufacturing", "Precision fabrication brings your laboratory design to life."], ["Plan the space", "A clear foundation for circulation, equipment and daily work."], ["Shape the environment", "Walls and service zones define a coordinated laboratory."], ["Fume hood", "A dedicated ventilated workspace for processes that release fumes."], ["Perimeter furniture", "Work surfaces and underbench storage support everyday preparation."], ["Island benches", "A central workspace brings instruments and researchers together."], ["Storage", "Dedicated cabinets keep laboratory materials organised."], ["Connect utilities", "Exhaust, power and services connect to the equipment layout."], ["One complete laboratory", "Equipment, furniture and utilities work together as one environment."]];
   const scene = assembly.querySelector('.assembly-live-model');
   const scrubber = assembly.querySelector('.assembly-scrubber');
   const pieces = assembly.querySelectorAll('[data-piece]');
@@ -61,18 +61,18 @@ if (assembly) {
     const index = Math.min(8, Math.floor(stage + .001));
     for (const part of pieces) {
       const order = Number(part.dataset.piece);
-      const arrival = Math.min(1, Math.max(0, stage - order + 1));
+      const arrival = Math.min(1, Math.max(0, stage - order));
       const offset = (1 - arrival) ** 2;
       part.setAttribute('transform', `translate(${Number(part.dataset.x) * offset} ${Number(part.dataset.y) * offset})`);
-      part.style.opacity = order <= index ? '1' : '.55';
+      part.style.opacity = order < index ? '1' : '.25';
     }
     assembly.classList.toggle('is-complete', index === 8);
     if (step === index) return;
     step = index;
-    manufacturing.hidden = index !== 8;
-    if (index === 8) {
+    manufacturing.hidden = index !== 0;
+    if (index === 0) {
       film.currentTime = 0;
-      film.play().catch(() => {});
+      if (!reducedMotion.matches) film.play().catch(() => {});
     } else {
       film.pause();
     }
@@ -109,6 +109,12 @@ if (assembly) {
     const end = scrubber.scrollWidth - scrubber.clientWidth;
     scrubber.scrollLeft = event.key === 'Home' ? 0 : event.key === 'End' ? end : scrubber.scrollLeft + (event.key === 'ArrowRight' ? 1 : -1)*end/8;
   });
+  const filmVisibility = new IntersectionObserver(entries => {
+    const visible = entries.some(entry => entry.isIntersecting);
+    if (visible && step === 0 && !reducedMotion.matches) film.play().catch(() => {});
+    else film.pause();
+  }, { threshold: .15 });
+  filmVisibility.observe(scene);
   new ResizeObserver(queueRender).observe(scrubber);
   queueRender();
 }

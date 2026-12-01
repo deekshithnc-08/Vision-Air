@@ -1,69 +1,10 @@
-<svg viewBox="0 0 620 555" role="img" aria-label="Concept illustration of a fume hood assembled from a cabinet, worktop, enclosure, sash, and exhaust plenum">
-        <defs>
-          <linearGradient id="metal" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#34736f"/><stop offset="1" stop-color="#0d3039"/></linearGradient>
-          <linearGradient id="glass" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#afffeb" stop-opacity=".44"/><stop offset="1" stop-color="#54e2cf" stop-opacity=".07"/></linearGradient>
-          <pattern id="vent" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M1 0v8" stroke="#8eecdb" stroke-opacity=".38"/></pattern>
-        </defs>
-        <g class="assembly-floor" fill="none" stroke="#65d9cb" stroke-opacity=".25">
-          <path d="M66 524l137-88h352L418 524z M104 500h351m-316-23h350m-313-23h350M125 524l136-88m-78 88 136-88m-77 88 136-88m-77 88 136-88m-77 88 136-88"/>
-          <ellipse cx="309" cy="480" rx="154" ry="42"/>
-        </g>
-        <g class="hood-parts" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round">
-          <g data-piece="0" data-x="-115" data-y="47">
-            <path fill="#143943" d="M184 469h22v10h-22z M336 469h22v10h-22z M420 432l17-10v10l-17 10z"/>
-            <path fill="#215956" d="M173 456h194v13H173z"/>
-          </g>
-          <g data-piece="1" data-x="-140" data-y="68">
-            <path fill="#123b44" d="M367 469l80-48v-83l-80 48z"/>
-            <path fill="url(#metal)" d="M173 386h194v83H173z"/>
-            <path fill="none" d="M183 398h82v60h-82z m92 0h82v60h-82z"/>
-            <path stroke="#e0fff7" stroke-width="4" d="M248 422v12m42-12v12"/>
-
-          </g>
-          <g data-piece="2" data-x="-148" data-y="-15">
-            <path fill="#68b6aa" d="M160 373l81-49h220l-81 49z"/>
-            <path fill="#20585c" d="M160 373h220v14H160z m220 0 81-49v14l-81 49z"/>
-          </g>
-          <g data-piece="3" data-x="149" data-y="-30">
-            <path fill="#163d45" d="M245 333h192V194H245z"/>
-
-            <path fill="url(#glass)" d="M367 374l76-46V181l-76 46z"/>
-          </g>
-          <g data-piece="4" data-x="110" data-y="78">
-            <path fill="#194650" d="M260 209h161v109H260z"/>
-            <path fill="url(#vent)" d="M268 218h145v91H268z"/>
-            <path fill="none" d="M268 250h145m-145 32h145" opacity=".6"/>
-          </g>
-          <g data-piece="3" data-x="-130" data-y="-78">
-            <path fill="url(#glass)" d="M173 374l72-43V184l-72 43z"/>
-            <path fill="#286764" d="M173 227h15v147h-15z m179 0h15v147h-15z"/>
-          </g>
-          <g data-piece="5" data-x="151" data-y="48">
-            <path fill="url(#glass)" d="M188 233h164v99H188z"/>
-            <path fill="none" stroke-opacity=".4" d="M199 319l75-75m-51 75 75-75"/>
-            <path stroke="#ffb27f" stroke-width="5" stroke-linecap="round" d="M207 332h126"/>
-          </g>
-          <g data-piece="6" data-x="56" data-y="-97">
-            <path fill="#70c0b4" d="M173 191l76-46h194l-76 46z"/>
-            <path fill="#1e5056" d="M367 191l76-46v37l-76 46z"/>
-            <path fill="url(#metal)" d="M173 191h194v37H173z"/>
-            <path fill="url(#vent)" d="M187 201h71v15h-71z"/>
-            <path fill="#102e38" d="M316 200h39v17h-39z"/>
-            <circle cx="326" cy="208" r="2" fill="#ffb27f" stroke="none"/>
-          </g>
-          <g data-piece="7" data-x="-66" data-y="-82">
-            <path fill="#2e6665" d="M288 152v-30h58v30c0 10-58 10-58 0z"/>
-            <ellipse cx="317" cy="122" rx="29" ry="9" fill="#173c46"/>
-          </g>
-        </g>
-        <g class="assembly-fumes" fill="none" stroke="#b6ffeb" stroke-linecap="round" aria-hidden="true">
-          <path d="M202 354c48-4 72-22 95-51s27-59 25-79"/>
-          <path d="M230 350c45-5 75-28 89-58s19-48 17-68"/>
-          <path d="M260 345c40-8 68-33 79-60s12-40 10-59"/>
-          <path d="M315 156v-38"/>
-        </g>
-        <g class="assembly-airflow" fill="none" stroke="#81ffdf" stroke-width="2.2" stroke-linecap="round">
-          <path d="M199 356c45 0 86-13 106-39 23-28 19-62 18-90m-96 127c45 0 86-13 106-39 23-28 19-62 18-90m-98 126c44 0 78-13 94-39 20-28 15-60 14-88"/>
-          <path d="M299 157v-38m18 38v-54m17 53v-38"/>
-        </g>
-      </svg>
+<svg viewBox="0 0 700 555" role="img" aria-label="A complete laboratory taking shape with fume hood, benches, storage and connected utilities"><defs><linearGradient id="lab-metal" x2="1" y2="1"><stop stop-color="#397b73"/><stop offset="1" stop-color="#12343e"/></linearGradient></defs>
+<g data-piece="0" data-x="0" data-y="90" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="#102f38" d="M60 440l190-155h380L440 470H60z"/><path fill="none" opacity=".2" d="M100 440l185-155m-105 165 180-165m-110 175 180-175m-110 185 180-185M115 395h400M170 350h400"/></g>
+<g data-piece="1" data-x="-120" data-y="-50" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="#12313b" fill-opacity=".4" d="M85 420V150l170-100v270zM255 50h345v270H255z"/><path fill="none" opacity=".3" d="M255 50v270"/></g>
+<g data-piece="2" data-x="-150" data-y="0" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M150 305h125v100h-125z"/><path fill="#478e82" d="M150 305l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 305l35 -35v100l-35 35z"/><path fill="url(#lab-metal)" d="M150 155h125v35h-125z"/><path fill="#478e82" d="M150 155l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 155l35 -35v35l-35 35z"/><path fill="#092c36" d="M156 195h113v104H156z"/><path fill="#9ef8df" fill-opacity=".15" d="M159 197h107v74H159z"/><path stroke="#ffb481" stroke-width="4" d="M159 272h107"/><path fill="none" d="M212 309v90M168 350h16m43 0h16"/></g>
+<g data-piece="3" data-x="130" data-y="40" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M345 273h210v88h-210z"/><path fill="#478e82" d="M345 273l35 -35h210l-35 35z"/><path fill="#173f48" d="M555 273l35 -35v88l-35 35z"/><path fill="none" d="M415 278v78m70-78v78m-130-53h190"/></g>
+<g data-piece="4" data-x="-70" data-y="100" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M255 393h190v58h-190z"/><path fill="#478e82" d="M255 393l42 -42h190l-42 42z"/><path fill="#173f48" d="M445 393l42 -42v58l-42 42z"/><path fill="none" d="M318 398v48m63-48v48"/><path stroke="#d6fff1" stroke-width="5" d="M251 390h196"/></g>
+<g data-piece="5" data-x="150" data-y="-20" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M495 160h65v110h-65z"/><path fill="#478e82" d="M495 160l35 -35h65l-35 35z"/><path fill="#173f48" d="M560 160l35 -35v110l-35 35z"/><path fill="none" d="M527 164v102m-26-67h53m-53 35h53"/></g>
+<g data-piece="6" data-x="30" data-y="-140" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="none" stroke-width="8" stroke="#63b9ae" d="M220 150V110h140V80h155"/><path fill="none" stroke="#ffb481" stroke-width="3" d="M349 268v-25h195m-170 0v24m75-24v24m73-24v24"/></g>
+<g data-piece="7" data-x="80" data-y="-80" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><g fill="#9ef4df" fill-opacity=".35"><path d="M320 110h170l35-25H355z"/><path d="M340 200h55v42h-55zM435 200h45v42h-45z"/></g><path fill="none" d="M347 235h41m54 0h31"/><g class="assembly-fumes" fill="none" stroke="#9cf9df"><path d="M200 255q-15-30 0-60t0-80"/><path d="M230 255q15-30 0-60t0-80"/></g></g>
+</svg>
