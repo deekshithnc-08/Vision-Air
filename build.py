@@ -141,13 +141,7 @@ def portfolio_placeholders():
 
 
 def people_placeholders():
- return '<section class="section soft"><div class="wrap"><p class="eyebrow">BEHIND THE SYSTEMS</p><h2>People. Process. Precision.</h2><div class="photo-placeholder-grid">' + ''.join(
-  f'<figure class="photo-placeholder"><div class="photo-slot" role="img" aria-label="{name} photo placeholder"><span>{number}</span><strong>{name}</strong><small>PHOTO PLACEHOLDER</small></div><figcaption>{caption}</figcaption></figure>'
-  for number, name, caption in [
-   ('01', 'Our manufacturing facility', 'Factory photo placeholder · add an approved photograph of the manufacturing unit.'),
-   ('02', 'Our people', 'Team photo placeholder · add an approved photograph of the Visionaire team.')
-  ]
- ) + '</div></div></section>'
+ return '<section class="section soft"><div class="wrap"><p class="eyebrow">BEHIND THE SYSTEMS</p><h2>People. Process. Precision.</h2><div class="photo-placeholder-grid"><figure class="photo-placeholder"><img src="/assets/team.9359a5c4ea.webp" alt="The Visionaire team" width="1600" height="1207" loading="lazy" decoding="async"><figcaption>Our Team</figcaption></figure><figure class="photo-placeholder"><img src="/assets/factory.4a6a9e1be3.webp" alt="Visionaire manufacturing facility with fabrication machinery" width="1600" height="1207" loading="lazy" decoding="async"><figcaption>Our Manufacturing Facility</figcaption></figure></div></div></section>'
 
 def key_offerings():
  offerings = [

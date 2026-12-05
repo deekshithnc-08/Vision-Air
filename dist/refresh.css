@@ -480,3 +480,5 @@ html { scroll-padding-top: 1rem; }
     mask-image: linear-gradient(180deg, transparent, black 9rem);
   }
 }
+
+.photo-placeholder > img { display: block; width: 100%; height: auto; border-radius: var(--radius); }
