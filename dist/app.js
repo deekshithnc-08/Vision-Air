@@ -35,7 +35,7 @@ if (!reducedMotion.matches) {
 
 const assembly = document.querySelector('[data-assembly]');
 if (assembly) {
-  const stages = [["Manufacturing", "Precision fabrication brings your laboratory design to life."], ["Plan the space", "A clear foundation for circulation, equipment and daily work."], ["Shape the environment", "Walls and service zones define a coordinated laboratory."], ["Fume hood", "A dedicated ventilated workspace for processes that release fumes."], ["Perimeter furniture", "Work surfaces and underbench storage support everyday preparation."], ["Island benches", "A central workspace brings instruments and researchers together."], ["Storage", "Dedicated cabinets keep laboratory materials organised."], ["Connect utilities", "Exhaust, power and services connect to the equipment layout."], ["One complete laboratory", "Equipment, furniture and utilities work together as one environment."]];
+  const stages = [["Plan the space", "A clear foundation for circulation, equipment and daily work."], ["Shape the environment", "Walls and service zones define a coordinated laboratory."], ["Fume hood", "A dedicated ventilated workspace for processes that release fumes."], ["Perimeter furniture", "Work surfaces and underbench storage support everyday preparation."], ["Island benches", "A central workspace brings instruments and researchers together."], ["Storage", "Dedicated cabinets keep laboratory materials organised."], ["Connect utilities", "Exhaust, power and services connect to the equipment layout."], ["One complete laboratory", "Equipment, furniture and utilities work together as one environment."], ["Manufacturing", "Precision fabrication brings your laboratory design to life."]];
   const scene = assembly.querySelector('.assembly-live-model');
   const scrubber = assembly.querySelector('.assembly-scrubber');
   const pieces = assembly.querySelectorAll('[data-piece]');
@@ -61,16 +61,16 @@ if (assembly) {
     const index = Math.min(8, Math.floor(stage + .001));
     for (const part of pieces) {
       const order = Number(part.dataset.piece);
-      const arrival = Math.min(1, Math.max(0, stage - order));
+      const arrival = Math.min(1, Math.max(0, stage - order + 1));
       const offset = (1 - arrival) ** 2;
       part.setAttribute('transform', `translate(${Number(part.dataset.x) * offset} ${Number(part.dataset.y) * offset})`);
-      part.style.opacity = order < index ? '1' : '.25';
+      part.style.opacity = order <= index ? '1' : '.25';
     }
-    assembly.classList.toggle('is-complete', index === 8);
+    assembly.classList.toggle('is-complete', index >= 7);
     if (step === index) return;
     step = index;
-    manufacturing.hidden = index !== 0;
-    if (index === 0) {
+    manufacturing.hidden = index !== 8;
+    if (index === 8) {
       film.currentTime = 0;
       if (!reducedMotion.matches) film.play().catch(() => {});
     } else {
@@ -111,7 +111,7 @@ if (assembly) {
   });
   const filmVisibility = new IntersectionObserver(entries => {
     const visible = entries.some(entry => entry.isIntersecting);
-    if (visible && step === 0 && !reducedMotion.matches) film.play().catch(() => {});
+    if (visible && step === 8 && !reducedMotion.matches) film.play().catch(() => {});
     else film.pause();
   }, { threshold: .15 });
   filmVisibility.observe(scene);
