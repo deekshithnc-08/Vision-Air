@@ -499,3 +499,5 @@ html { scroll-padding-top: 1rem; }
 .client-story:nth-child(2) .client-story-frame img { transform: scale(2.3); transform-origin: 43% 39%; }
 
 .client-story-identity { min-height: 5.8rem; }
+
+.product-catalogue { margin-top: 1.25rem; }
