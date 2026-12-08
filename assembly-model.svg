@@ -1,9 +1,24 @@
 <svg viewBox="0 0 700 555" role="img" aria-label="A complete laboratory taking shape with fume hood, benches, storage and connected utilities"><defs><linearGradient id="lab-metal" x2="1" y2="1"><stop stop-color="#397b73"/><stop offset="1" stop-color="#12343e"/></linearGradient></defs>
 <g data-piece="0" data-x="0" data-y="90" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="#102f38" d="M60 440l190-155h380L440 470H60z"/><path fill="none" opacity=".2" d="M100 440l185-155m-105 165 180-165m-110 175 180-175m-110 185 180-185M115 395h400M170 350h400"/></g>
 <g data-piece="1" data-x="-120" data-y="-50" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="#12313b" fill-opacity=".4" d="M85 420V150l170-100v270zM255 50h345v270H255z"/><path fill="none" opacity=".3" d="M255 50v270"/></g>
-<g data-piece="2" data-x="-150" data-y="0" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M150 305h125v100h-125z"/><path fill="#478e82" d="M150 305l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 305l35 -35v100l-35 35z"/><path fill="url(#lab-metal)" d="M150 155h125v35h-125z"/><path fill="#478e82" d="M150 155l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 155l35 -35v35l-35 35z"/><path fill="#092c36" d="M156 195h113v104H156z"/><path fill="#9ef8df" fill-opacity=".15" d="M159 197h107v74H159z"/><path stroke="#ffb481" stroke-width="4" d="M159 272h107"/><path fill="none" d="M212 309v90M168 350h16m43 0h16"/></g>
+<g data-piece="2" data-x="-150" data-y="0" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M150 305h125v100h-125z"/><path fill="#478e82" d="M150 305l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 305l35 -35v100l-35 35z"/><path fill="url(#lab-metal)" d="M150 155h125v35h-125z"/><path fill="#478e82" d="M150 155l35 -35h125l-35 35z"/><path fill="#173f48" d="M275 155l35 -35v35l-35 35z"/><path fill="#173f48" d="M275 190l35-35v110l-35 35z"/><path fill="#092c36" d="M150 190h125v110H150z"/><path fill="#9ef8df" fill-opacity=".15" d="M159 197h107v74H159z"/><path stroke="#ffb481" stroke-width="4" d="M159 272h107"/><path fill="none" d="M212 309v90M168 350h16m43 0h16"/></g>
 <g data-piece="3" data-x="130" data-y="40" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M345 273h210v88h-210z"/><path fill="#478e82" d="M345 273l35 -35h210l-35 35z"/><path fill="#173f48" d="M555 273l35 -35v88l-35 35z"/><path fill="none" d="M415 278v78m70-78v78m-130-53h190"/></g>
-<g data-piece="4" data-x="-70" data-y="100" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M255 393h190v58h-190z"/><path fill="#478e82" d="M255 393l42 -42h190l-42 42z"/><path fill="#173f48" d="M445 393l42 -42v58l-42 42z"/><path fill="none" d="M318 398v48m63-48v48"/><path stroke="#d6fff1" stroke-width="5" d="M251 390h196"/></g>
+<g data-piece="4" data-x="-70" data-y="100" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M255 393h190v58h-190z"/><path fill="#478e82" d="M255 393l42 -42h190l-42 42z"/><path fill="#173f48" d="M445 393l42 -42v58l-42 42z"/><path fill="none" d="M318 398v48m63-48v48"/><path stroke="#d6fff1" stroke-width="5" d="M251 390h196"/>
+<!-- Recessed island sink, raised mixer tap and draining tray. -->
+<path fill="#10333c" d="M274 381l22-22h46l-22 22z"/>
+<path fill="#24535a" d="M281 377l15-15h38l-15 15z"/>
+<path fill="none" stroke-width="3" d="M314 359v-19q0-7 7-7h9v8"/>
+<path fill="none" stroke="#ffb481" d="M307 356h9m-4-4v8"/>
+<path fill="#306c67" d="M349 383l15-15h39l-15 15z"/>
+<path fill="none" opacity=".65" d="M357 379l9-8m0 8 9-8m0 8 9-8"/>
+<!-- Removable sample tray with tubes, plus a compact bench instrument. -->
+<path fill="#20565a" d="M393 366l12-12h36l-12 12z"/>
+<g fill="#a7f9e8" fill-opacity=".25"><path d="M405 358v-12h4v12m7-2v-12h4v12m7-2v-12h4v12"/></g>
+<path fill="#245b59" d="M447 368h21v-13h-21z"/>
+<path fill="#4d9487" d="M447 355l8-8h21l-8 8z"/>
+<path fill="#133b44" d="M468 355l8-8v13l-8 8z"/>
+<path fill="#a7f9e8" fill-opacity=".5" d="M452 358h10v5h-10z"/>
+<path fill="none" stroke-width="2" d="M266 409h40m-40 12h40m27-12h35m-35 12h35"/></g>
 <g data-piece="5" data-x="150" data-y="-20" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="url(#lab-metal)" d="M495 160h65v110h-65z"/><path fill="#478e82" d="M495 160l35 -35h65l-35 35z"/><path fill="#173f48" d="M560 160l35 -35v110l-35 35z"/><path fill="none" d="M527 164v102m-26-67h53m-53 35h53"/></g>
 <g data-piece="6" data-x="30" data-y="-140" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><path fill="none" stroke-width="8" stroke="#63b9ae" d="M220 150V110h140V80h155"/><path fill="none" stroke="#ffb481" stroke-width="3" d="M349 268v-25h195m-170 0v24m75-24v24m73-24v24"/></g>
 <g data-piece="7" data-x="80" data-y="-80" stroke="#a7f9e8" stroke-width="1.5" stroke-linejoin="round"><g fill="#9ef4df" fill-opacity=".35"><path d="M320 110h170l35-25H355z"/><path d="M340 200h55v42h-55zM435 200h45v42h-45z"/></g><path fill="none" d="M347 235h41m54 0h31"/><g class="assembly-fumes" fill="none" stroke="#9cf9df"><path d="M200 255q-15-30 0-60t0-80"/><path d="M230 255q15-30 0-60t0-80"/></g></g>
