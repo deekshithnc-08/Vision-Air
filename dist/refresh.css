@@ -488,13 +488,18 @@ html { scroll-padding-top: 1rem; }
 .completed-project figcaption { padding-top: .8rem; color: var(--muted); font-size: .85rem; }
 
 /* Client portraits lead into clear, comfortably sized testimonials. */
-.client-stories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-top: 2rem; align-items: start; }
-.client-story { overflow: hidden; border: 1px solid #d3dfd8; border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 32px #143c2f08; }
-.client-story-photo { padding: 1.5rem 1.5rem 0; background: linear-gradient(145deg,#dfebe4,#f6f8f4); }
-.client-story-photo img { display: block; width: 100%; height: 220px; object-fit: contain; object-position: center bottom; border-radius: .7rem .7rem 0 0; }
-.client-story-body { padding: 1.5rem; }
+.client-stories { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.5rem; margin-top: 2rem; align-items: stretch; }
+.client-story { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #d3dfd8; border-radius: 1.25rem; background: #fff; box-shadow: 0 12px 32px #143c2f08; }
+.client-story-photo { display: grid; place-items: center; padding: 1.5rem; background: linear-gradient(145deg,#dfebe4,#f6f8f4); }
+.client-story-photo img { display: block; width: 144px; height: 160px; object-fit: cover; object-position: center 28%; border-radius: .8rem; box-shadow: 0 6px 18px #163b3912; }
+.client-story-body { flex: 1; padding: 1.5rem; }
 .client-story h3 { margin: 0; color: var(--ink); font-family: inherit; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.02em; }
 .client-story blockquote { margin: 1.1rem 0 0; padding-top: 1.1rem; border-top: 1px solid #dfE7e1; color: #40585c; font: 400 1rem/1.7 var(--font-body,Arial,sans-serif); }
 .client-story-company { margin: .45rem 0 0; color: var(--accent); font-size: .9rem; font-weight: 600; }
 .client-story-role { margin: .2rem 0 0; color: var(--muted); font-size: .85rem; }
-@media (max-width: 900px) { .client-stories { grid-template-columns: minmax(0,1fr); max-width: 38rem; margin-inline: auto; } .client-story-photo img { height: 230px; } }
+@media (max-width: 900px) { .client-stories { grid-template-columns: minmax(0,1fr); max-width: 38rem; margin-inline: auto; } .client-story-photo img { height: 160px; } }
+
+.client-story:nth-child(2) .client-story-photo img { object-fit: cover; object-position: center; }
+
+.client-story-frame { display: block; width: 144px; height: 160px; overflow: hidden; border-radius: .8rem; box-shadow: 0 6px 18px #163b3912; }
+.client-story:nth-child(2) .client-story-frame img { transform: scale(2.3); transform-origin: 43% 39%; }
