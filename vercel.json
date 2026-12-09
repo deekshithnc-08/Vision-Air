@@ -3,11 +3,11 @@
   "outputDirectory": "dist",
   "headers": [
     {
-      "source": "/assets/manufacturing-hero-mobile.26662c1f75ab.mp4",
+      "source": "/assets/manufacturing-hero-mobile.db66b473f212.mp4",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
-      "source": "/assets/manufacturing-hero.9990f69bc8ca.mp4",
+      "source": "/assets/manufacturing-hero.22b2ff894a5a.mp4",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
     },
     {
