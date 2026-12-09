@@ -76,7 +76,13 @@ def lab_tour():
 
 
 def cards(items):
- return '<div class="product-grid">'+''.join(f'<article class="product-card" id="{item_id(n)}" data-category="{cat}">{img(im,n)}<div class="card-copy"><p class="eyebrow">{cat}</p><h3>{n}</h3><p>{desc}</p><details><summary>Product details</summary><p>{detail}</p></details>{link("Enquire about this", "/contact/?product="+quote(n),"text-link")}</div></article>' for n,cat,im,desc,detail in items)+'</div>'
+ groups = []
+ for start in range(0, len(items), 3):
+  batch = items[start:start + 3]
+  posters = ''.join(f'<figure class="product-poster" data-category="{cat}"><a href="#{item_id(n)}" aria-label="Read about {html.escape(n)}"><div class="product-poster-image">{img(im,n)}</div><figcaption>{html.escape(n)}</figcaption></a></figure>' for n,cat,im,desc,detail in batch)
+  descriptions = ''.join(f'<article class="product-description" id="{item_id(n)}" data-category="{cat}"><p class="eyebrow">{cat}</p><h2>{html.escape(n)}</h2><p>{html.escape(desc)}</p><details><summary>Product details</summary><p>{html.escape(detail)}</p></details>{link("Enquire about this", "/contact/?product="+quote(n),"text-link")}</article>' for n,cat,im,desc,detail in batch)
+  groups.append('<div class="product-poster-group"><div class="product-posters">'+posters+'</div><div class="product-descriptions">'+descriptions+'</div></div>')
+ return '<div class="product-collection">'+''.join(groups)+'</div>'
 def cta():return '<section class="cta wrap"><p class="eyebrow">YOUR NEXT LAB STARTS HERE</p><div><h2>Let’s make room<br>for discovery.</h2>'+link('Discuss your project','/contact/')+'</div></section>'
 client_data = json.loads(Path(__file__).with_name('clients.json').read_text())
 

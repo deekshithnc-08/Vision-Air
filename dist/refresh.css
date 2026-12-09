@@ -501,3 +501,24 @@ html { scroll-padding-top: 1rem; }
 .client-story-identity { min-height: 5.8rem; }
 
 .product-catalogue { margin-top: 1.25rem; }
+
+/* Three cinematic product crops paired with their specifications. */
+.product-poster-group { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: clamp(2rem,5vw,5rem); padding-block: 2.5rem 4rem; border-bottom: 1px solid var(--line); }
+.product-posters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(.65rem,1.7vw,1.5rem); align-self: start; position: sticky; top: 1.5rem; }
+.product-poster { margin: 0; min-width: 0; }
+.product-poster a { display: block; text-decoration: none; }
+.product-poster-image { height: clamp(360px,42vw,620px); overflow: hidden; border-radius: 1.25rem; background: linear-gradient(155deg,#d9e8e1,#b9d4c9); border: 1px solid #c3d7cc; }
+.product-poster-image img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; mix-blend-mode: multiply; transition: transform .6s ease; }
+.product-poster a:hover img, .product-poster a:focus-visible img { transform: scale(1.07); }
+.product-poster figcaption { padding-top: 1rem; font-size: .9rem; font-weight: 600; line-height: 1.45; color: var(--ink); }
+.product-descriptions { display: grid; gap: 2rem; }
+.product-description { padding-bottom: 1.75rem; border-bottom: 1px solid var(--line); scroll-margin-top: 2rem; }
+.product-description:last-child { border-bottom: 0; padding-bottom: 0; }
+.product-description .eyebrow { margin-bottom: .6rem; }
+.product-description h2 { font-size: clamp(1.4rem,2vw,2rem); margin-bottom: .8rem; line-height: 1.2; }
+.product-description > p:not(.eyebrow) { color: var(--muted); font-size: 1rem; line-height: 1.65; }
+.product-description details { margin-block: 1rem; font-size: .9rem; }
+.product-description .text-link { font-size: .9rem; }
+.product-collection [hidden] { display: none !important; }
+@media (max-width: 900px) { .product-poster-group { grid-template-columns: minmax(0,1fr); gap: 2rem; } .product-posters { position: static; } .product-poster-image { height: clamp(240px,65vw,460px); } }
+@media (prefers-reduced-motion: reduce) { .product-poster-image img { transition: none; } }
