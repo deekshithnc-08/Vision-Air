@@ -552,7 +552,7 @@ html { scroll-padding-top: 1rem; }
 .product-specifications dl > div { padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
 .product-posters { grid-template-columns: repeat(3,minmax(0,1fr)); }
 .product-poster-group[data-category="Furniture"] .product-posters { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.product-poster-group[data-category="Accessories"] .product-posters { grid-template-columns: minmax(0,1fr); max-width: 26rem; }
+.product-poster-group[data-category="Accessories"] .product-posters { grid-template-columns: minmax(0,1fr); width: 100%; }
 .product-poster-group:first-child .product-poster:last-child img { transform: scaleX(-1) scale(1.2); }
 .product-poster-group:first-child .product-poster:last-child a:hover img { transform: scaleX(-1) scale(1.25); }
 .product-anchor { display: block; scroll-margin-top: 2rem; }
