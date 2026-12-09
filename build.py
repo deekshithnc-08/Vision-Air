@@ -114,8 +114,9 @@ def cards(items):
  for category, title in [('Fume hoods', 'Fume Hoods'), ('Furniture', 'Laboratory Furniture'), ('Accessories', 'Lab Accessories')]:
   batch = [item for item in items if item[1] == category]
   posters = ''.join(f'<figure class="product-poster"><a href="#{item_id(n)}" aria-label="Read about {html.escape(n)}"><div class="product-poster-image">{img(im,n)}</div><figcaption>{html.escape(n)}</figcaption></a></figure>' for n,cat,im,desc,detail in batch)
+  introduction = '<p>A fume hood is an enclosed, ventilated workspace designed to protect the operator from harmful fumes and vapours generated inside the enclosure. Its aerodynamically designed exhaust system minimises turbulence within the chamber and exhaust flow.</p>' if category == 'Fume hoods' else ''
   anchors = ''.join(f'<span id="{item_id(n)}" class="product-anchor"></span>' for n,cat,im,desc,detail in batch)
-  description = '<article class="product-description" data-category="' + category + '">' + anchors + '<h2>' + title + '</h2>' + product_specifications(category) + link('Enquire about this', '/contact/?product=' + quote(title), 'text-link') + '</article>'
+  description = '<article class="product-description" data-category="' + category + '">' + anchors + '<h2>' + title + '</h2>' + introduction + product_specifications(category) + link('Enquire about this', '/contact/?product=' + quote(title), 'text-link') + '</article>'
   groups.append('<div class="product-poster-group" data-category="' + category + '"><div class="product-posters">' + posters + '</div><div class="product-descriptions">' + description + '</div></div>')
  return '<div class="product-collection">' + ''.join(groups) + '</div>'
 def cta():return '<section class="cta wrap"><p class="eyebrow">YOUR NEXT LAB STARTS HERE</p><div><h2>Let’s Make Laboratory</h2>'+link('Discuss your project','/contact/')+'</div></section>'
