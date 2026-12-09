@@ -537,4 +537,5 @@ html { scroll-padding-top: 1rem; }
 .profile-projects figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; padding-block: .8rem; }
 .profile-projects figcaption strong { font-size: 1rem; font-weight: 600; }
 .profile-projects figcaption span { color: var(--muted); font-size: .85rem; }
-.portfolio-download { display: flex; justify-content: center; margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.portfolio-download { display: flex; justify-content: center; align-items: center; margin-top: 2.5rem; padding: clamp(2rem,5vw,4rem) 1.5rem; border: 1px solid #285158; border-radius: 1rem; background: linear-gradient(120deg,#153b42,#0b252c); box-shadow: 0 12px 30px #12303912; }
+.portfolio-download .button { box-shadow: 0 6px 20px #00000020; }
