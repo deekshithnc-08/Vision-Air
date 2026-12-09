@@ -114,7 +114,11 @@ def cards(items):
  for category, title in [('Fume hoods', 'Fume Hoods'), ('Furniture', 'Laboratory Furniture'), ('Accessories', 'Lab Accessories')]:
   batch = [item for item in items if item[1] == category]
   posters = ''.join(f'<figure class="product-poster"><a href="#{item_id(n)}" aria-label="Read about {html.escape(n)}"><div class="product-poster-image">{img(im,n)}</div><figcaption>{html.escape(n)}</figcaption></a></figure>' for n,cat,im,desc,detail in batch)
-  introduction = '<p>A fume hood is an enclosed, ventilated workspace designed to protect the operator from harmful fumes and vapours generated inside the enclosure. Its aerodynamically designed exhaust system minimises turbulence within the chamber and exhaust flow.</p>' if category == 'Fume hoods' else ''
+  introduction = '<p>' + {
+   'Fume hoods': 'A fume hood is an enclosed, ventilated workspace designed to protect the operator from harmful fumes and vapours generated inside the enclosure. Its aerodynamically designed exhaust system minimises turbulence within the chamber and exhaust flow.',
+   'Furniture': 'Laboratory furniture brings together worktops, storage cabinets and service carriers to create a workspace suited to the laboratory layout and user requirements. Floor-mounted, C-frame and movable configurations are available for both sitting and standing work, with a choice of materials, worktops, doors and drawers.',
+   'Accessories': 'Laboratory accessories provide the water, gas, vacuum, electrical and safety services required within a laboratory. The range includes valves, sinks, pegboards, spot extractors, eyewash units, Emergency Showers and fume hood exhaust systems, configured to suit the application.'
+  }[category] + '</p>'
   anchors = ''.join(f'<span id="{item_id(n)}" class="product-anchor"></span>' for n,cat,im,desc,detail in batch)
   description = '<article class="product-description" data-category="' + category + '">' + anchors + '<h2>' + title + '</h2>' + introduction + product_specifications(category) + link('Enquire about this', '/contact/?product=' + quote(title), 'text-link') + '</article>'
   groups.append('<div class="product-poster-group" data-category="' + category + '"><div class="product-posters">' + posters + '</div><div class="product-descriptions">' + description + '</div></div>')
