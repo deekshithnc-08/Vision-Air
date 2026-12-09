@@ -35,12 +35,10 @@ if (!reducedMotion.matches) {
 
 const assembly = document.querySelector('[data-assembly]');
 if (assembly) {
-  const stages = [["Plan the space", "A clear foundation for circulation, equipment and daily work."], ["Set the Layout", "Align the equipment and storage around the laboratory workflow."], ["Fume hood", "A dedicated ventilated workspace for processes that release fumes."], ["Left Base Cabinet", "A wide, worktop-height cabinet provides storage beside the fume hood."], ["Island benches", "A central workspace brings instruments and researchers together."], ["Right Base Cabinet", "Matching worktop-height storage completes the fitted laboratory wall."], ["Connect utilities", "Exhaust, power and services connect to the equipment layout."], ["One complete laboratory", "Equipment, furniture and utilities work together as one environment."], ["Manufacturing", "Precision fabrication brings your laboratory design to life."]];
+  const stages = [["Plan the space", "A clear foundation for circulation, equipment and daily work."], ["Set the Layout", "Align the equipment and storage around the laboratory workflow."], ["Fume hood", "A dedicated ventilated workspace for processes that release fumes."], ["Left Base Cabinet", "A wide, worktop-height cabinet provides storage beside the fume hood."], ["Additional Cabinets", "Continuous storage and worktops extend the fitted laboratory."], ["Right Base Cabinet", "Matching worktop-height storage completes the fitted laboratory wall."], ["Exhaust & Utilities", "A straight exhaust riser connects the central fume hood."], ["One complete laboratory", "Equipment, furniture and utilities work together as one environment."]];
   const scene = assembly.querySelector('.assembly-live-model');
   const scrubber = assembly.querySelector('.assembly-scrubber');
   const pieces = assembly.querySelectorAll('[data-piece]');
-  const manufacturing = assembly.querySelector('.assembly-manufacturing-film');
-  const film = manufacturing.querySelector('video');
   const markers = assembly.querySelectorAll('.assembly-progress i');
   let gesture;
   let step;
@@ -57,8 +55,8 @@ if (assembly) {
     renderedProgress += (target - renderedProgress) * blend;
     if (Math.abs(target - renderedProgress) < .0001) renderedProgress = target;
     else animationFrame = requestAnimationFrame(render);
-    const stage = renderedProgress * 8;
-    const index = Math.min(8, Math.floor(stage + .001));
+    const stage = renderedProgress * (stages.length - 1);
+    const index = Math.min(stages.length - 1, Math.floor(stage + .001));
     for (const part of pieces) {
       const order = Number(part.dataset.piece);
       const arrival = Math.min(1, Math.max(0, stage - order + 1));
@@ -69,13 +67,6 @@ if (assembly) {
     assembly.classList.toggle('is-complete', index >= 7);
     if (step === index) return;
     step = index;
-    manufacturing.hidden = index !== 8;
-    if (index === 8) {
-      film.currentTime = 0;
-      if (!reducedMotion.matches) film.play().catch(() => {});
-    } else {
-      film.pause();
-    }
     assembly.querySelector('[data-step-number]').textContent = String(index + 1).padStart(2, '0');
     assembly.querySelector('[data-step-title]').textContent = stages[index][0];
     assembly.querySelector('[data-step-detail]').textContent = stages[index][1];
@@ -107,14 +98,8 @@ if (assembly) {
     if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
     event.preventDefault();
     const end = scrubber.scrollWidth - scrubber.clientWidth;
-    scrubber.scrollLeft = event.key === 'Home' ? 0 : event.key === 'End' ? end : scrubber.scrollLeft + (event.key === 'ArrowRight' ? 1 : -1)*end/8;
+    scrubber.scrollLeft = event.key === 'Home' ? 0 : event.key === 'End' ? end : scrubber.scrollLeft + (event.key === 'ArrowRight' ? 1 : -1)*end/(stages.length - 1);
   });
-  const filmVisibility = new IntersectionObserver(entries => {
-    const visible = entries.some(entry => entry.isIntersecting);
-    if (visible && step === 8 && !reducedMotion.matches) film.play().catch(() => {});
-    else film.pause();
-  }, { threshold: .15 });
-  filmVisibility.observe(scene);
   new ResizeObserver(queueRender).observe(scrubber);
   queueRender();
 }

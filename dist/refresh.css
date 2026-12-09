@@ -546,3 +546,15 @@ html { scroll-padding-top: 1rem; }
 .product-specifications dl > div + div { margin-top: 1rem; }
 .product-specifications dt { font-weight: 600; font-size: .85rem; color: var(--ink); }
 .product-specifications dd { margin: .25rem 0 0; font-size: .9rem; line-height: 1.65; color: var(--muted); }
+
+.product-specifications { padding: 0; border: 0; }
+.product-specifications dl { margin-top: 1rem; }
+.product-specifications dl > div { padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+.product-posters { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.product-poster-group[data-category="Furniture"] .product-posters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.product-poster-group[data-category="Accessories"] .product-posters { grid-template-columns: minmax(0,1fr); max-width: 26rem; }
+.product-poster-group:first-child .product-poster:last-child img { transform: scaleX(-1) scale(1.2); }
+.product-poster-group:first-child .product-poster:last-child a:hover img { transform: scaleX(-1) scale(1.25); }
+.product-anchor { display: block; scroll-margin-top: 2rem; }
+.airflow-product { padding-bottom: 2rem; }
+.product-poster-group[hidden], .product-description[hidden] { display: none !important; }
