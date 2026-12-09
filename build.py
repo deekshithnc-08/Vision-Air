@@ -186,9 +186,9 @@ def people_placeholders():
 
 def key_offerings():
  groups = [
-  ('Laboratory Equipment & Furniture', ['Laboratory Fume Hoods', 'Ductless Green Fume Hoods', 'Laminar Air Flow / Clean Benches', 'Bio-Safety Cabinets']),
+  ('Laboratory Equipment & Furniture', ['Laboratory Fume Hoods', 'Laboratory Furniture', 'Laminar Air Flow / Clean Benches', 'Bio-Safety Cabinets']),
   ('Cleanroom & Utility Systems', ['Modular Cleanroom Partitions', 'HVAC Systems', 'Electrical Distribution', 'Gas Distribution Systems']),
-  ('Facility Systems', ['Fire Hydrant Systems', 'Laboratory Furniture', 'Safety Cabinets', 'Office Furniture Systems']),
+  ('Facility Systems', ['Fire Hydrant Systems', 'Ductless Green Fume Hoods', 'Safety Cabinets', 'Office Furniture Systems']),
  ]
  columns = ''.join('<article class="offering-points"><ul>' + ''.join('<li>' + html.escape(point) + '</li>' for point in points) + '</ul></article>' for title, points in groups)
  return '<section class="section soft" id="key-offerings"><div class="wrap"><div class="section-heading"><h2>Key Offerings</h2>' + link('Explore all products', '/products/', 'text-link') + '</div><div class="offering-points-grid">' + columns + '</div></div></section>'
