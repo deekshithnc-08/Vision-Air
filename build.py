@@ -75,12 +75,46 @@ def lab_tour():
  </section>'''
 
 
+def product_specifications(category):
+ specifications = {
+  'Fume hoods': [
+   ('Applications', 'R&D centres, chemistry laboratories, QA & QC laboratories, scale-up laboratories and kilo laboratories.'),
+   ('Sizes', '1200, 1500, 1800 and 2400 sizes, with depth and height customised to user requirements.'),
+   ('Construction', 'Double-wall construction with a steel outer shell and inner hood liner. Epoxy-coated cold-rolled sheet steel panels in 1.2, 1.5 and 2 mm thicknesses. Removable panels provide maintenance access.'),
+   ('Liner & Worktops', 'Standard laboratory-grade HPL or phenolic sheets, 6 mm thick. Worktop choices include HPL, epoxy and granite.'),
+   ('Base Structure', 'Floor-mounted, movable or frame-mounted base structures.'),
+   ('Services', 'Provision for water, gases, vacuum and electrical systems, configured to the application.'),
+   ('Airflow Configurations', 'Constant bypass, variable air volume (VAV) and low-volume configurations. Aerodynamically designed exhaust minimises turbulence within the chamber and exhaust flow.'),
+   ('Testing & Validation', 'Designed and validated in accordance with ASHRAE-110 standards.'),
+  ],
+  'Furniture': [
+   ('Materials & Finish', 'GI, CRCA and stainless steel in 16G, 18G and 20G, with pure epoxy powder coating of 70–80 microns. Double-skin doors and drawers.'),
+   ('Configurations', 'Floor-mounted, C-frame-mounted and movable furniture for sitting and standing heights, with configurable door and drawer combinations.'),
+   ('Storage Cabinet Sizes', 'Standard lengths of 450L, 600L, 750L and 900L; custom depths of 500, 550 and 600 to suit user requirements.'),
+   ('Hardware', 'Stainless steel butt hinges, aluminium recessed or D-type handles, stainless steel locks and hardware. Drawer slides from DORSET, EBCO and HETTICH.'),
+   ('Worktops', 'Granite, epoxy and HPL options in 13, 18 and 22 mm thicknesses.'),
+   ('Frames', 'C-frame and H-frame assemblies using 60 × 40, 50 × 25 and 25 × 25 rectangular tubes in 16G, 18G and 20G. Horizontal and vertical assemblies follow the laboratory layout.'),
+   ('Integrated Components', 'Service carriers, electrical raceways, reagent shelves, knee-space panels, filler panels and wall panels.'),
+   ('Safety Storage', 'Safety cabinets, chemical-resistant storage cabinets, and acid- and flammable-resistant storage cabinets.'),
+   ('Design Standards', 'Laboratories designed to GLP (Good Laboratory Practices). Laboratory furniture offered in accordance with, or equivalent to, SEFA requirements.'),
+  ],
+  'Accessories': [
+   ('Service Valves', 'Raw water, gas and vacuum valves; stainless steel valves for RO water. Three-way, 180-degree and 90-degree on-bench valves with colour-coded outlets.'),
+   ('Sinks', 'Polypropylene sinks with bottle traps in various sizes, plus ceramic and stainless steel sinks.'),
+   ('Extraction & Organisation', 'Polypropylene pegboards and moulded polypropylene spot extractors.'),
+   ('Safety Equipment', 'Eyewash units and emergency showers in floor-, ceiling- or bench-mounted configurations.'),
+   ('Fume Hood Exhaust', 'GI powder-coated or PP-FRP ducting with moulded polypropylene centrifugal blowers, sized to CFM and static-pressure requirements.'),
+   ('Electrical Fittings', 'Standard fittings from ANCHOR, NORTH-WEST and NORISYS.'),
+  ],
+ }
+ return '<details class="product-specifications"><summary>Technical Specifications</summary><dl>' + ''.join('<div><dt>' + html.escape(label) + '</dt><dd>' + html.escape(value) + '</dd></div>' for label, value in specifications[category]) + '</dl></details>'
+
 def cards(items):
  groups = []
  for start in range(0, len(items), 3):
   batch = items[start:start + 3]
   posters = ''.join(f'<figure class="product-poster" data-category="{cat}"><a href="#{item_id(n)}" aria-label="Read about {html.escape(n)}"><div class="product-poster-image">{img(im,n)}</div><figcaption>{html.escape(n)}</figcaption></a></figure>' for n,cat,im,desc,detail in batch)
-  descriptions = ''.join(f'<article class="product-description" id="{item_id(n)}" data-category="{cat}"><p class="eyebrow">{cat}</p><h2>{html.escape(n)}</h2><p>{html.escape(desc)}</p>{link("Enquire about this", "/contact/?product="+quote(n),"text-link")}</article>' for n,cat,im,desc,detail in batch)
+  descriptions = ''.join(f'<article class="product-description" id="{item_id(n)}" data-category="{cat}"><p class="eyebrow">{cat}</p><h2>{html.escape(n)}</h2><p>{html.escape(desc)}</p>{product_specifications(cat)}{link("Enquire about this", "/contact/?product="+quote(n),"text-link")}</article>' for n,cat,im,desc,detail in batch)
   groups.append('<div class="product-poster-group"><div class="product-posters">'+posters+'</div><div class="product-descriptions">'+descriptions+'</div></div>')
  return '<div class="product-collection">'+''.join(groups)+'</div>'
 def cta():return '<section class="cta wrap"><p class="eyebrow">YOUR NEXT LAB STARTS HERE</p><div><h2>Let’s Make Laboratory</h2>'+link('Discuss your project','/contact/')+'</div></section>'

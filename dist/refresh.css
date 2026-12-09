@@ -539,3 +539,10 @@ html { scroll-padding-top: 1rem; }
 .profile-projects figcaption span { color: var(--muted); font-size: .85rem; }
 .portfolio-download { display: flex; justify-content: center; align-items: center; margin-top: 2.5rem; padding: clamp(2rem,5vw,4rem) 1.5rem; border: 1px solid #285158; border-radius: 1rem; background: linear-gradient(120deg,#153b42,#0b252c); box-shadow: 0 12px 30px #12303912; }
 .portfolio-download .button { box-shadow: 0 6px 20px #00000020; }
+
+.product-specifications { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding-block: .85rem; }
+.product-specifications summary { font-weight: 600; color: var(--ink); cursor: pointer; }
+.product-specifications dl { margin: 1.2rem 0 .25rem; }
+.product-specifications dl > div + div { margin-top: 1rem; }
+.product-specifications dt { font-weight: 600; font-size: .85rem; color: var(--ink); }
+.product-specifications dd { margin: .25rem 0 0; font-size: .9rem; line-height: 1.65; color: var(--muted); }
