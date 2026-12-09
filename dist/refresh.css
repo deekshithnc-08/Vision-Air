@@ -522,3 +522,13 @@ html { scroll-padding-top: 1rem; }
 .product-collection [hidden] { display: none !important; }
 @media (max-width: 900px) { .product-poster-group { grid-template-columns: minmax(0,1fr); gap: 2rem; } .product-posters { position: static; } .product-poster-image { height: clamp(240px,65vw,460px); } }
 @media (prefers-reduced-motion: reduce) { .product-poster-image img { transition: none; } }
+
+.vision-layout > div:first-child { max-width: 44rem; margin-bottom: 2.5rem; }
+.vision-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 4rem; }
+.vision-details > div { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.vision-details h3 { font-size: 1.35rem; }
+.vision-details ul { padding-left: 1.1rem; line-height: 1.8; }
+.product-poster-group:first-child .product-poster:last-child img { transform: scaleX(-1); }
+.product-poster-group:first-child .product-poster:last-child a:hover img,
+.product-poster-group:first-child .product-poster:last-child a:focus-visible img { transform: scaleX(-1) scale(1.07); }
+@media (max-width: 760px) { .vision-details { grid-template-columns: minmax(0,1fr); gap: 1.5rem; } }
